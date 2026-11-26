@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6257d9">
+<meta name="description" content="بازی آموزشی شکارچی انتخاب‌های هوشمند برای کودکان ۶ تا ۱۰ سال">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.svg" type="image/svg+xml">
+<title>شکارچی انتخاب‌های هوشمند</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{--ink:#27234b;--muted:#777493;--purple:#6257d9;--pink:#ff77a8;--yellow:#ffd45c;--mint:#55d6b0;--sky:#eaf5ff;--paper:#fff;--line:#eceafa;--shadow:0 12px 35px #3d34721a}
+*{box-sizing:border-box}body{margin:0;font-family:Vazirmatn,system-ui,sans-serif;color:var(--ink);background:linear-gradient(145deg,#f4f1ff,#eaf8ff 55%,#fff6e7);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:3px solid #ffae35;outline-offset:3px}
+.app{max-width:900px;margin:auto;padding:18px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:900}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#7669ef,#a48bff);display:grid;place-items:center;font-size:27px;box-shadow:0 7px 15px #6257d944}.stats{display:flex;gap:8px}.pill{background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:99px;font-weight:800;font-size:13px;box-shadow:0 3px 10px #403b7610}
+.panel{background:#ffffffeb;border:1px solid #fff;border-radius:28px;padding:clamp(18px,4vw,34px);box-shadow:var(--shadow)}
+.hero{text-align:center;overflow:hidden;position:relative}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffe7a9;opacity:.45}.hero:before{width:150px;height:150px;top:-70px;right:-50px}.hero:after{width:110px;height:110px;bottom:-60px;left:-20px}
+.mascot{font-size:clamp(72px,14vw,112px);display:inline-grid;place-items:center;width:150px;height:150px;border-radius:44px;background:linear-gradient(145deg,#e9e5ff,#dff7ff);margin:12px auto;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 10px 5px #5548a522)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+h1{font-size:clamp(25px,5vw,40px);margin:8px 0;color:#5146c2}h2{margin:0 0 12px;font-size:24px}p{line-height:1.9;color:var(--muted);margin:8px 0 18px}
+.btn{padding:13px 22px;border-radius:16px;font-weight:800;transition:.18s;box-shadow:0 5px 0 #00000012}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #00000012}.primary{background:linear-gradient(135deg,#6b5ee2,#8e78f5);color:#fff}.secondary{background:#f0eeff;color:#5a50c6}.soft{background:#fff2d4;color:#8a6415}.small{padding:9px 14px;font-size:13px}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.age,.level,.choice{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px;text-align:center;transition:.18s}.age:hover,.level:hover,.choice:hover{transform:translateY(-3px);border-color:#aaa0ff}.age .emoji{font-size:42px}.age strong{display:block;font-size:18px}.age span{color:var(--muted);font-size:13px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 2px 12px}.section-title h2{font-size:20px;margin:0}
+.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.level{text-align:right;display:flex;align-items:center;gap:12px;padding:13px}.level .num{width:44px;height:44px;flex:0 0 44px;border-radius:15px;background:#eeeaff;color:#5e53c9;display:grid;place-items:center;font-weight:900;font-size:18px}.level b{display:block;font-size:14px}.level small{color:var(--muted)}.level.done{border-color:#8be2c9;background:#f3fffb}.level.done .num{background:#c9f7e9;color:#188b68}
+.progress{height:10px;background:#eeeefa;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,#55d6b0,#7669ef);border-radius:99px;transition:width .35s}
+.question-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}.tag{background:#f0eeff;color:#5d52c8;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:800}.qtext{text-align:center;font-size:clamp(19px,4vw,25px);font-weight:800;line-height:1.7;margin:18px auto;max-width:650px}.hint{background:#fff8e6;border:1px solid #ffedbc;padding:12px 15px;border-radius:15px;color:#765c1a;font-size:14px;margin:14px 0}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choice{min-height:125px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;font-weight:800;font-size:16px;color:var(--ink);position:relative}.choice .pic{font-size:44px;line-height:1.2}.choice.selected{border-color:#7669ef;background:#f5f2ff;box-shadow:0 0 0 3px #7669ef22}.choice.correct{border-color:#55d6b0;background:#effff9}.choice.wrong{border-color:#ff9e9e;background:#fff4f4}.choice:disabled{cursor:default}
+.feedback{border-radius:17px;padding:14px 16px;margin-top:16px;line-height:1.8;font-weight:600;animation:pop .25s ease}.feedback.good{background:#eafff6;color:#177c5c}.feedback.try{background:#fff6e6;color:#87611b}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.footer-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}
+.result{text-align:center}.bigstar{font-size:70px;animation:bob 2s infinite}.score{font-size:42px;font-weight:900;color:#5c50c9}.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}
+.parent-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.metric{background:#f7f6ff;padding:16px;border-radius:17px}.metric strong{display:block;font-size:25px;color:#5c50c9}.metric span{font-size:13px;color:var(--muted)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#28234d;color:#fff;padding:11px 17px;border-radius:99px;z-index:10;box-shadow:var(--shadow);font-size:13px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}.confetti i{position:absolute;top:-20px;width:9px;height:15px;background:#ffcb55;animation:fall 2.5s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(650deg);opacity:0}}
+footer{text-align:center;color:#918da9;font-size:11px;padding:22px 0}
+@media(min-width:700px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.app{padding:12px}.top{align-items:flex-start}.brand{font-size:13px}.stats{gap:5px}.pill{font-size:11px;padding:7px 9px}.levels{grid-template-columns:1fr}.choice{min-height:110px;padding:10px}.choice .pic{font-size:38px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">🧠</div><span>شکارچی انتخاب‌های هوشمند</span></div>
+ <div class="stats"><span class="pill">⭐ <b id="starsTop">۰</b></span><span class="pill">🏆 <b id="scoreTop">۰</b></span></div>
+</header>
+<main id="main"></main>
+<footer>یک بازی آموزشی برای فکر کردن، انتخاب کردن و مهربان‌تر زندگی کردن 🌱</footer>
+</div>
+<div id="toast" class="toast hidden" role="status"></div><div id="confetti" class="confetti"></div>
+<script>
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[+d]);
+const stages=[
+{title:"جزیره انتخاب‌های ساده",type:"دو انتخابی",qs:[
+["کدام نوشیدنی برای رفع تشنگی انتخاب بهتری است؟",["💧","🥤"],["آب","نوشابه شیرین"],0,"آب به بدن کمک می‌کند درست کار کند. نوشابه شیرین را بهتر است گاهی و به مقدار کم مصرف کنیم."],
+["کدام خوراکی میان‌وعده مغذی‌تری است؟",["🍎","🍬"],["سیب","آب‌نبات"],0,"میوه‌ها ویتامین و فیبر دارند و انتخاب خوبی برای میان‌وعده‌اند."],
+["کدام کار به سلامت دندان کمک می‌کند؟",["🪥","🙈"],["مسواک زدن","مسواک نزدن"],0,"مسواک زدن منظم به تمیز ماندن دندان‌ها کمک می‌کند."],
+["برای سرحال بودن، کدام عادت بهتر است؟",["🛌","🌙"],["خواب کافی","شب‌بیداری بی‌دلیل"],0,"خواب کافی به رشد، یادگیری و انرژی بدن کمک می‌کند."],
+["با کتابی که دوستت به تو امانت داده چه کار می‌کنی؟",["📚","🧻"],["با دقت از آن نگهداری می‌کنم","صفحه‌هایش را پاره می‌کنم"],0,"مراقبت از وسایل دیگران نشانه مسئولیت‌پذیری است."]
+]},
+{title:"جزیره عادت‌های خوب",type:"انتخاب بهتر",qs:[
+["برای تمیز بودن دست‌ها قبل از غذا چه کار کنیم؟",["🧼","🟤"],["دست‌ها را با آب و صابون بشوییم","با دست‌های کثیف غذا بخوریم"],0,"شستن دست‌ها با آب و صابون به کم شدن میکروب‌ها کمک می‌کند."],
+["وقتی دوستمان حرف می‌زند، چه رفتاری بهتر است؟",["👂","📢"],["با دقت گوش کنیم","مدام حرفش را قطع کنیم"],0,"گوش دادن نشان می‌دهد برای دیگران احترام قائلیم."],
+["زباله را کجا باید بیندازیم؟",["🗑️","🌳"],["در سطل زباله","روی زمین یا طبیعت"],0,"زباله را در سطل می‌اندازیم تا محیط تمیز بماند."],
+["اگر دوستی ناراحت باشد، کدام کار مهربانانه‌تر است؟",["🤝","😂"],["با مهربانی حالش را بپرسیم","به ناراحتی‌اش بخندیم"],0,"همدلی و مهربانی به دوستمان احساس بهتری می‌دهد."],
+["برای یاد گرفتن یک موضوع سخت چه کنیم؟",["🙋","😤"],["سؤال بپرسیم و تمرین کنیم","از تلاش کردن دست بکشیم"],0,"پرسیدن سؤال و تمرین کردن به یادگیری کمک می‌کند."]
+]},
+{title:"جزیره سه انتخاب",type:"سه گزینه‌ای",qs:[
+["کدام وسیله بیشتر برای یادگیری خواندن به کار می‌آید؟",["📖","⚽","🥄"],["کتاب داستان","توپ","قاشق"],0,"کتاب داستان به تمرین خواندن و یادگیری واژه‌ها کمک می‌کند."],
+["کدام گزینه وسیله‌ای برای نقاشی است؟",["🖍️","🧦","🍽️"],["مداد رنگی","جوراب","بشقاب"],0,"مداد رنگی وسیله‌ای برای نقاشی و خلاقیت است."],
+["برای تمیز کردن دندان‌ها از کدام استفاده می‌کنیم؟",["🪥","🧸","🧹"],["مسواک","عروسک","جارو"],0,"مسواک برای تمیز کردن دندان‌ها ساخته شده است."],
+["کدام رفتار به دوستی کمک می‌کند؟",["💛","😠","🙉"],["مهربانی","داد زدن","گوش ندادن"],0,"مهربانی و احترام، دوستی را قوی‌تر می‌کند."],
+["برای آب دادن به گل از چه چیزی استفاده می‌کنیم؟",["🚿","📺","👟"],["آب‌پاش","تلویزیون","کفش"],0,"گیاهان برای رشد به آب و مراقبت مناسب نیاز دارند."]
+]},
+{title:"جزیره چهارراه هوشمندی",type:"چند انتخابی",qs:[
+["کدام دو کار به سلامت بدن کمک می‌کنند؟",["🍎","🏃","🍭","🛋️"],["خوردن میوه","تحرک و ورزش","خوردن آب‌نبات به جای غذا","بی‌تحرکی همیشگی"],[0,1],"میوه و تحرک مناسب به سلامت کمک می‌کنند. بدن به خوراکی‌های گوناگون و استراحت هم نیاز دارد."],
+["کدام کارها به بهداشت کمک می‌کنند؟",["🪥","🧼","🤧","🧹"],["مسواک زدن","شستن دست‌ها","سرفه کردن بدون پوشاندن دهان","تمیز نگه داشتن اتاق"],[0,1,3],"مسواک زدن، شستن دست‌ها و تمیز نگه داشتن محیط عادت‌های خوبی هستند."],
+["کدام رفتارها در کلاس مناسب‌اند؟",["✋","👂","🗣️","🪑"],["برای حرف زدن اجازه بگیریم","به معلم و دوستان گوش کنیم","وسط حرف دیگران فریاد بزنیم","وسایل کلاس را مرتب نگه داریم"],[0,1,3],"رعایت نوبت، گوش دادن و مراقبت از کلاس به همه کمک می‌کند."],
+["کدام کارها به طبیعت کمک می‌کنند؟",["🌱","♻️","🔥","🚯"],["مراقبت از گیاهان","بازیافت زباله‌های مناسب","شکستن شاخه درختان","نریختن زباله در طبیعت"],[0,1,3],"مراقبت از گیاهان، بازیافت و پاکیزه نگه داشتن طبیعت ارزشمند است."],
+["کدام عادت‌ها برای یادگیری مفیدند؟",["📅","❓","😴","📚"],["برنامه‌ریزی","پرسیدن سؤال","خوابیدن سر کلاس","مرور درس"],[0,1,3],"برنامه‌ریزی، پرسیدن سؤال و مرور به یادگیری بهتر کمک می‌کنند."]
+]},
+{title:"جزیره دسته‌بندی",type:"دسته‌بندی",qs:[
+["کارت‌ها را در گروه مناسب قرار بده.",["📚","🤝","🗑️","😠"],["کتاب خواندن","کمک به دوست","ریختن زباله در طبیعت","مسخره کردن دیگران"],[0,1],"کتاب‌خوانی و کمک به دوست رفتارهای مفیدی‌اند. زباله ریختن و مسخره کردن دیگران مناسب نیست."],
+["کدام‌ها عادت بهداشتی‌اند؟",["🧼","🪥","🦠","🚿"],["شستن دست","مسواک زدن","بی‌توجهی به نظافت","حمام کردن"],[0,1,3],"شستن دست، مسواک زدن و نظافت بدن به سلامت کمک می‌کنند."],
+["کدام‌ها مراقبت از وسایل هستند؟",["🎒","✏️","💥","📕"],["مرتب نگه داشتن کیف","تراشیدن مداد با دقت","شکستن وسایل","مراقبت از کتاب"],[0,1,3],"مراقبت از وسایل باعث می‌شود بیشتر و بهتر از آن‌ها استفاده کنیم."],
+["کدام رفتارها دوستانه‌اند؟",["😊","🫶","😒","🤲"],["لبخند و خوش‌رویی","همدلی","تمسخر","کمک کردن"],[0,1,3],"همدلی، کمک و خوش‌رویی رفتارهای دوستانه‌اند."],
+["کدام کارها برای محیط خانه مناسب‌اند؟",["🧺","🧹","🧸","💧"],["جمع کردن وسایل خودمان","کمک در مرتب کردن","پرت کردن وسایل","صرفه‌جویی در آب"],[0,1,3],"مرتب کردن وسایل و صرفه‌جویی در آب مسئولیت‌پذیری است."]
+]},
+{title:"جزیره تصمیم‌های روزمره",type:"موقعیت و تصمیم",qs:[
+["فردا امتحان داری و هنوز درس را مرور نکرده‌ای. چه کار بهتر است؟",["📝","🎮","🌙"],["کمی برنامه‌ریزی و مرور کنم","تا نیمه‌شب بازی کنم","کتاب را پنهان کنم"],0,"یک برنامه کوتاه همراه با استراحت، انتخاب متعادل‌تری است."],
+["در حیاط مدرسه دوستت زمین خورده است. چه می‌کنی؟",["🧑‍🏫","😂","🏃"],["از او بپرسم حالش خوب است و به بزرگسال خبر بدهم","به او بخندم","بدون توجه دور شوم"],0,"کمک خواستن از معلم یا بزرگسال مدرسه کار درستی است."],
+["وقت بازی تمام شده و باید تکالیفت را انجام بدهی. چه کار می‌کنی؟",["⏰","🎮","🙉"],["بازی را متوقف می‌کنم و سراغ برنامه‌ام می‌روم","بازی را تا شب ادامه می‌دهم","تکالیفم را پنهان می‌کنم"],0,"مدیریت زمان یعنی برای بازی و مسئولیت‌ها هر دو جا باز کنیم."],
+["در پارک پوست خوراکی‌ات را کجا می‌اندازی؟",["🗑️","🌿","💨"],["در سطل زباله","روی چمن","داخل آب"],0,"با انداختن زباله در سطل از طبیعت مراقبت می‌کنیم."],
+["دوستت چیزی را بلد نیست و از تو کمک می‌خواهد. چه می‌کنی؟",["🤝","🙄","🚫"],["اگر بتوانم با حوصله کمکش می‌کنم","سرزنشش می‌کنم","به او می‌گویم سؤال نپرسد"],0,"کمک کردن و توضیح دادن با مهربانی، دوستی و یادگیری را بهتر می‌کند."]
+]},
+{title:"جزیره چند انتخاب درست",type:"چند انتخابی",qs:[
+["برای شروع یک روز خوب کدام کارها مناسب‌اند؟",["🥣","🪥","😡","🎒"],["خوردن صبحانه","مسواک زدن","دعوا کردن","آماده کردن وسایل"],[0,1,3],"صبحانه، بهداشت و آماده بودن وسایل شروع خوبی برای روز هستند."],
+["وقتی عصبانی هستی چه کارهایی می‌توانند کمک کنند؟",["🌬️","🗣️","👊","🧑‍🤝‍🧑"],["چند نفس آرام بکشیم","احساسمان را با کلمات بگوییم","کسی را هل بدهیم","از بزرگسال مورد اعتماد کمک بخواهیم"],[0,1,3],"نفس آرام، گفت‌وگو و کمک گرفتن راه‌های امن‌تری برای مدیریت خشم‌اند."],
+["برای استفاده متعادل از صفحه‌نمایش چه کارهایی خوب‌اند؟",["⏳","🏃","👀","🌙"],["زمان استفاده را با کمک بزرگسال تنظیم کنیم","بین استفاده‌ها استراحت و تحرک داشته باشیم","از فاصله مناسب نگاه کنیم","تا نیمه‌شب بیدار بمانیم"],[0,1,2],"زمان مناسب، استراحت چشم و خواب کافی مهم‌اند."],
+["کدام رفتارها نشانه مسئولیت‌پذیری‌اند؟",["📚","🧹","🤥","🎒"],["مراقبت از کتاب‌ها","کمک در مرتب کردن وسایل","دروغ گفتن درباره کارها","آماده کردن کیف"],[0,1,3],"مراقبت از وسایل و انجام مسئولیت‌ها نشانه مسئولیت‌پذیری است."],
+["برای دوست خوب بودن چه کارهایی می‌توانیم انجام دهیم؟",["💬","🫶","🙊","🤝"],["با احترام حرف بزنیم","به احساس دیگران توجه کنیم","راز دوست را برای خنداندن دیگران پخش کنیم","در صورت نیاز کمک کنیم"],[0,1,3],"احترام، همدلی و کمک، دوستی را سالم‌تر می‌کنند."]
+]},
+{title:"جزیره نگهبان ایمنی",type:"موقعیت ایمن",qs:[
+["توپت به خیابان افتاده است. چه کار می‌کنی؟",["🧑‍🦱","🏃","🚗"],["از بزرگسال مورد اعتماد کمک می‌خواهم","ناگهان دنبال توپ می‌دوم","بین ماشین‌ها می‌روم"],0,"برای برداشتن توپ وارد خیابان نشو؛ از بزرگسال کمک بخواه."],
+["اگر در مکان شلوغ از همراهت جدا شدی چه کار بهتر است؟",["👮","🚪","🚶"],["به مسئول رسمی محل یا پلیس و یک بزرگسال امن خبر بدهم","با فرد ناشناس از محل دور شوم","تنهایی دنبال خروجی بگردم"],0,"در جای امن بمان و از مسئول رسمی یا بزرگسال قابل اعتماد کمک بخواه."],
+["اگر وسیله برقی یا سیم آسیب‌دیده دیدی چه می‌کنی؟",["🙋","✋","🔌"],["به آن دست نمی‌زنم و به بزرگسال خبر می‌دهم","با دست خیس لمسش می‌کنم","خودم آن را تعمیر می‌کنم"],0,"به سیم و وسیله برقی آسیب‌دیده دست نزن و به بزرگسال خبر بده."],
+["فردی در اینترنت از تو اطلاعات خصوصی می‌خواهد. چه می‌کنی؟",["🧑‍🧑‍🧒","📤","🤫"],["اطلاعات را نمی‌فرستم و به بزرگسال مورد اعتماد می‌گویم","آدرس خانه را می‌فرستم","موضوع را از همه پنهان می‌کنم"],0,"اطلاعات شخصی را آنلاین نفرست و از بزرگسال مورد اعتماد کمک بگیر."],
+["اگر بوی دود یا آتش دیدی چه کار می‌کنی؟",["🚨","🧯","📸"],["از محل خطر دور می‌شوم و به بزرگسال یا خدمات اضطراری خبر می‌دهم","برای تماشا نزدیک می‌شوم","برای عکس گرفتن می‌ایستم"],0,"از خطر فاصله بگیر و فوراً از بزرگسال کمک بخواه."]
+]},
+{title:"جزیره تصمیم‌های بزرگ",type:"تصمیم‌گیری ترکیبی",qs:[
+["هم تکلیف داری، هم دوستت کمک می‌خواهد و هم دوست داری بازی کنی. بهترین برنامه چیست؟",["🗓️","🎮","🙈"],["زمان‌بندی کنم، به اندازه توانم کمک کنم و برای بازی هم وقت بگذارم","همه مسئولیت‌ها را کنار بگذارم","تا آخر شب فقط بازی کنم"],0,"برنامه متعادل به تو کمک می‌کند هم مسئولیت‌ها را انجام دهی و هم استراحت کنی."],
+["در گروه کلاسی دو نفر نظرهای متفاوتی دارند. چه کار می‌کنی؟",["👂","⚡","🚫"],["به هر دو گوش می‌دهم و محترمانه گفت‌وگو می‌کنم","یکی را مسخره می‌کنم","اجازه نمی‌دهم کسی نظر بدهد"],0,"گوش دادن و احترام به تفاوت نظرها به حل مسئله کمک می‌کند."],
+["برای انجام یک کار گروهی وقت کم است. چه تصمیمی بهتر است؟",["🧩","😤","🏃"],["کارها را تقسیم کنیم و از هم کمک بگیریم","همه کار را گردن یک نفر بیندازیم","بدون هماهنگی کنار بکشیم"],0,"تقسیم منصفانه کارها باعث همکاری بهتر می‌شود."],
+["اگر اشتباهی کردی و وسیله‌ای را شکستی چه کار می‌کنی؟",["💬","🤥","🙈"],["صادقانه به بزرگسال بگویم و برای جبران کمک بخواهم","دیگران را مقصر کنم","موضوع را پنهان کنم"],0,"پذیرفتن اشتباه و تلاش برای جبران، نشانه شجاعت و مسئولیت‌پذیری است."],
+["دوستت می‌خواهد کاری انجام دهید که احساس می‌کنی خطرناک است. چه می‌کنی؟",["🛑","🤝","🤐"],["نه می‌گویم و از بزرگسال قابل اعتماد کمک می‌گیرم","فقط برای اینکه ناراحت نشود همراهی می‌کنم","خطر را نادیده می‌گیرم"],0,"می‌توانی محترمانه نه بگویی و برای موقعیت خطرناک کمک بخواهی."]
+]},
+{title:"جزیره قهرمان نهایی",type:"چالش نهایی",qs:[
+["صبح روز مدرسه است. کدام کارها شروع خوبی می‌سازند؟",["🥣","🎒","🌙","🪥"],["صبحانه مناسب بخورم","وسایلم را آماده کنم","دوباره بخوابم و دیر برسم","مسواک بزنم"],[0,1,3],"صبحانه، آماده کردن وسایل و رعایت بهداشت به شروع خوب روز کمک می‌کنند."],
+["در کلاس دوستت پاسخ اشتباهی می‌دهد. چه واکنشی بهتر است؟",["💛","😂","🙋"],["مسخره‌اش نکنم و محترمانه رفتار کنم","به او بخندم","اگر نکته‌ای می‌دانم با اجازه توضیح بدهم"],[0,2],"اشتباه بخشی از یادگیری است؛ مهربانی و کمک محترمانه ارزشمندند."],
+["در زنگ تفریح چه انتخاب‌هایی متعادل‌اند؟",["🏃","💧","📱","🧑‍🤝‍🧑"],["بازی و تحرک ایمن","نوشیدن آب","چسبیدن همیشگی به صفحه‌نمایش","وقت گذراندن با دوستان"],[0,1,3],"تحرک، آب و ارتباط با دوستان انتخاب‌های خوبی‌اند."],
+["در پایان روز چه کارهایی مسئولانه‌اند؟",["📚","🎒","🗑️","🙈"],["مرور کوتاه درس‌ها","آماده کردن کیف فردا","مرتب کردن زباله‌ها","رها کردن همه وسایل روی زمین"],[0,1,2],"مرور، آماده‌سازی و مرتب کردن محیط به فردای بهتر کمک می‌کنند."],
+["چی‌چی می‌پرسد: قهرمان انتخاب هوشمند چه ویژگی‌هایی دارد؟",["🧠","💚","👂","👑"],["فکر می‌کند و دلیل می‌آورد","با دیگران مهربان است","به دیگران گوش می‌دهد","همیشه فکر می‌کند فقط خودش درست می‌گوید"],[0,1,2],"قهرمان واقعی فکر می‌کند، مهربان است، گوش می‌دهد و اگر لازم باشد نظرش را اصلاح می‌کند."]
+]}
+];
+
+const state=JSON.parse(localStorage.getItem("schunter")||"{}");
+state.done=state.done||{};state.best=state.best||{};state.score=state.score||0;state.age=state.age||"";
+let currentStage=0,currentQ=0,selected=[],attempt=0,answered=false,sessionScore=0;
+const main=document.getElementById("main");
+function save(){localStorage.setItem("schunter",JSON.stringify(state));updateTop()}
+function updateTop(){document.getElementById("starsTop").textContent=fa(Object.values(state.done).reduce((a,b)=>a+b,0));document.getElementById("scoreTop").textContent=fa(state.score)}
+function toast(s){const t=document.getElementById("toast");t.textContent=s;t.classList.remove("hidden");setTimeout(()=>t.classList.add("hidden"),2100)}
+function speak(s){if(!("speechSynthesis"in window))return;try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s);u.lang="fa-IR";u.rate=.88;u.pitch=1.12;speechSynthesis.speak(u)}catch(e){}}
+function confetti(){const c=document.getElementById("confetti");c.innerHTML="";for(let i=0;i<48;i++){let x=document.createElement("i");x.style.left=Math.random()*100+"%";x.style.animationDelay=Math.random()*.8+"s";x.style.background=["#ffd45c","#ff77a8","#55d6b0","#8175ef"][i%4];c.appendChild(x)}setTimeout(()=>c.innerHTML="",3300)}
+function home(){main.innerHTML=`<section class="panel hero"><div class="mascot">🤖</div><h1>شکارچی انتخاب‌های هوشمند</h1><p>سلام قهرمان کوچولو! من چی‌چی هستم.<br>با هم یاد می‌گیریم چطور انتخاب‌های خوب و هوشمندانه داشته باشیم.</p><div class="actions"><button class="btn primary" id="start">🚀 شروع ماجراجویی</button><button class="btn secondary" id="continue">ادامه بازی</button></div><div class="actions"><button class="btn soft small" id="parents">👨‍👩‍👧 بخش والدین</button><button class="btn secondary small" id="settings">⚙️ تنظیمات صدا</button></div></section><section class="section-title"><h2>⭐ پیشرفت قهرمان</h2><span class="muted">${fa(Object.keys(state.done).length)} از ۱۰ مرحله</span></section><div class="progress"><span style="width:${Object.keys(state.done).length*10}%"></span></div>`;
+document.getElementById("start").onclick=()=>ageScreen();document.getElementById("continue").onclick=()=>mapScreen();document.getElementById("parents").onclick=parentsScreen;document.getElementById("settings").onclick=settingsScreen;updateTop()}
+function ageScreen(){main.innerHTML=`<section class="panel"><h2>🌈 چند سالته قهرمان؟</h2><p>تا بازی را مناسب سن تو آماده کنم، یکی از این دو گروه را انتخاب کن.</p><div class="grid"><button class="age" data-age="۶ تا ۷ سال"><div class="emoji">🧸</div><strong>۶ تا ۷ سال</strong><span>قهرمان کوچولو</span></button><button class="age" data-age="۸ تا ۱۰ سال"><div class="emoji">🦊</div><strong>۸ تا ۱۰ سال</strong><span>قهرمان باهوش</span></button></div><div class="actions"><button class="btn secondary" id="back">بازگشت</button></div></section>`;
+main.querySelectorAll("[data-age]").forEach(b=>b.onclick=()=>{state.age=b.dataset.age;save();mapScreen()});document.getElementById("back").onclick=home}
+function mapScreen(){let html=`<section class="panel"><div class="section-title"><h2>🗺️ نقشه ماجراجویی</h2><span class="tag">${state.age||"انتخاب گروه سنی"}</span></div><p>هر جزیره یک مهارت تازه به تو یاد می‌دهد. آماده‌ای؟</p><div class="levels">`;
+stages.forEach((s,i)=>{let d=state.done[i];html+=`<button class="level ${d?"done":""}" data-level="${i}"><span class="num">${d?"✓":fa(i+1)}</span><span><b>${s.title}</b><small>${s.type} · ${d? "⭐".repeat(d):"شروع نشده"}</small></span></button>`});html+=`</div><div class="actions"><button class="btn secondary" id="home">خانه</button></div></section>`;main.innerHTML=html;main.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>startStage(+b.dataset.level));document.getElementById("home").onclick=home}
+function startStage(i){currentStage=i;currentQ=0;sessionScore=0;showQuestion()}
+function showQuestion(){let st=stages[currentStage],q=st.qs[currentQ];selected=[];attempt=0;answered=false;let multi=Array.isArray(q[3]);let opts=q[1].map((emoji,i)=>`<button class="choice" data-choice="${i}"><span class="pic">${emoji}</span><span>${q[2][i]}</span></button>`).join("");
+main.innerHTML=`<section class="panel"><div class="question-head"><span class="tag">مرحله ${fa(currentStage+1)} · ${st.type}</span><span class="muted">سؤال ${fa(currentQ+1)} از ${fa(st.qs.length)}</span></div><div class="progress"><span style="width:${(currentQ/st.qs.length)*100}%"></span></div><div class="qtext">${q[0]}</div><div class="choices">${opts}</div><div id="feedback"></div><div class="footer-actions"><button class="btn secondary small" id="hint">💡 راهنمایی</button><button class="btn soft small" id="read">🔊 خواندن سؤال</button><button class="btn primary" id="submit" ${multi?"":"disabled"}>ثبت پاسخ</button></div><div class="footer-actions"><button class="btn secondary small" id="exit">خروج از مرحله</button></div></section>`;
+main.querySelectorAll("[data-choice]").forEach(b=>b.onclick=()=>choose(+b.dataset.choice,multi));document.getElementById("hint").onclick=hint;document.getElementById("read").onclick=()=>speak(q[0]+" . "+q[2].join(" . "));document.getElementById("submit").onclick=()=>checkAnswer();document.getElementById("exit").onclick=mapScreen;if(!multi){document.getElementById("submit").textContent="";document.getElementById("submit").classList.add("hidden")} }
+function choose(i,multi){if(answered)return;let b=main.querySelector(`[data-choice="${i}"]`);if(multi){if(selected.includes(i)){selected=selected.filter(x=>x!==i);b.classList.remove("selected")}else{selected.push(i);b.classList.add("selected")}document.getElementById("submit").disabled=selected.length===0}else{selected=[i];main.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");setTimeout(checkAnswer,220)}}
+function hint(){if(answered)return;attempt=Math.min(2,attempt+1);let q=stages[currentStage].qs[currentQ];let correct=Array.isArray(q[3])?q[3][0]:q[3];let msg=attempt===1?"به تصویرها و موضوع سؤال خوب دقت کن. عجله نکن!":`یک راهنمایی دیگر: به این فکر کن که کدام انتخاب به سلامت، یادگیری یا مهربانی کمک می‌کند.`;
+document.getElementById("feedback").innerHTML=`<div class="feedback try">💡 ${msg}</div>`;if(attempt===2)speak(msg)}
+function checkAnswer(){if(answered||!selected.length)return;let q=stages[currentStage].qs[currentQ],correct=Array.isArray(q[3])?q[3]:[q[3]],multi=Array.isArray(q[3]);let good=selected.length===correct.length&&selected.every(x=>correct.includes(x));answered=true;
+let pts=good?(attempt===0?10:attempt===1?7:5):0;sessionScore+=pts;state.score+=pts;
+main.querySelectorAll(".choice").forEach((b,i)=>{b.disabled=true;if(correct.includes(i))b.classList.add("correct");else if(selected.includes(i))b.classList.add("wrong")});
+let msg=good?"آفرین قهرمان! انتخاب هوشمندانه‌ای بود. 🌟":`تلاش خوبی کردی! ${q[4]}`;document.getElementById("feedback").innerHTML=`<div class="feedback ${good?"good":"try"}">${good?"🎉 ":"🌱 "}${msg}<br><span style="font-size:13px;font-weight:500">${q[4]}</span></div>`;
+if(good){confetti();speak("آفرین! "+q[4])}else speak(q[4]);document.getElementById("submit").classList.remove("hidden");document.getElementById("submit").disabled=false;document.getElementById("submit").textContent=currentQ===stages[currentStage].qs.length-1?"پایان مرحله":"سؤال بعدی";document.getElementById("submit").onclick=nextQuestion;save()}
+function nextQuestion(){if(currentQ<stages[currentStage].qs.length-1){currentQ++;showQuestion()}else finishStage()}
+function finishStage(){let max=stages[currentStage].qs.length*10,pct=Math.round(sessionScore/max*100),stars=pct>=90?3:pct>=70?2:pct>=50?1:0;state.done[currentStage]=Math.max(state.done[currentStage]||0,stars);state.best[currentStage]=Math.max(state.best[currentStage]||0,pct);save();confetti();main.innerHTML=`<section class="panel result"><div class="bigstar">${stars?"🏆":"🌱"}</div><h2>${stars?"آفرین قهرمان!":"یک بار دیگر تمرین کنیم؟"}</h2><p>تو جزیره «${stages[currentStage].title}» را به پایان رساندی.</p><div class="score">${fa(sessionScore)} امتیاز</div><h2>${"⭐".repeat(stars)||"✨"}</h2><p>درصد پاسخ‌های درست: ${fa(pct)}٪</p><p>${stars===3?"درخشان بودی! سه ستاره طلایی برای تو.":stars===2?"خیلی خوب بود! دو ستاره گرفتی.":stars===1?"یک ستاره برای تلاش خوبت!": "اشکالی ندارد؛ با راهنمایی دوباره تلاش کن."}</p><div class="actions"><button class="btn primary" id="again">تلاش دوباره</button><button class="btn secondary" id="map">بازگشت به نقشه</button>${currentStage===9&&stars>0?'<button class="btn soft" id="certificate">🎓 گواهی قهرمانی</button>':""}</div></section>`;document.getElementById("again").onclick=()=>startStage(currentStage);document.getElementById("map").onclick=mapScreen;let c=document.getElementById("certificate");if(c)c.onclick=certificateScreen}
+function certificateScreen(){main.innerHTML=`<section class="panel result"><div class="bigstar">🏅</div><h1>گواهی قهرمان انتخاب‌های هوشمند</h1><p>آفرین ${state.age||"قهرمان"}! تو با فکر کردن، مهربانی و انتخاب‌های آگاهانه، این ماجراجویی را به پایان رساندی.</p><div class="score">⭐ ${fa(Object.values(state.done).reduce((a,b)=>a+b,0))}</div><p>ستاره‌های جمع‌آوری‌شده</p><div class="actions"><button class="btn primary" onclick="window.print()">چاپ گواهی</button><button class="btn secondary" id="map">بازگشت</button></div></section>`;document.getElementById("map").onclick=mapScreen}
+function parentsScreen(){let done=Object.keys(state.done).length,total=Object.values(state.done).reduce((a,b)=>a+b,0);main.innerHTML=`<section class="panel"><h2>👨‍👩‍👧 گزارش والدین</h2><p>این گزارش فقط روی همین دستگاه ذخیره می‌شود.</p><div class="parent-grid"><div class="metric"><strong>${fa(done)}/۱۰</strong><span>مرحله تکمیل‌شده</span></div><div class="metric"><strong>${fa(state.score)}</strong><span>امتیاز کل</span></div><div class="metric"><strong>${fa(total)}</strong><span>ستاره جمع‌آوری‌شده</span></div><div class="metric"><strong>${state.age||"—"}</strong><span>گروه سنی</span></div></div><div class="section-title"><h2>پیشرفت مرحله‌ها</h2></div>${stages.map((s,i)=>`<div style="margin:12px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><b>${s.title}</b><span>${state.best[i]!==undefined?fa(state.best[i])+"٪":"شروع نشده"}</span></div><div class="progress"><span style="width:${state.best[i]||0}%"></span></div></div>`).join("")}<p class="muted">این نسخه گزارش محلی و پایه دارد؛ برای تحلیل دقیق‌تر عملکرد بر اساس موضوع، لازم است داده‌های پاسخ‌ها نیز در نسخه بعدی ذخیره شوند.</p><div class="actions"><button class="btn secondary" id="back">بازگشت</button><button class="btn soft" id="reset">پاک کردن پیشرفت</button></div></section>`;document.getElementById("back").onclick=home;document.getElementById("reset").onclick=()=>{if(confirm("همه امتیازها و پیشرفت این دستگاه پاک شود؟")){localStorage.removeItem("schunter");location.reload()}}}
+function settingsScreen(){main.innerHTML=`<section class="panel"><h2>⚙️ تنظیمات بازی</h2><p>برای شنیدن صدای چی‌چی، دکمه زیر را لمس کن. صدای گفتار از قابلیت فارسی مرورگر استفاده می‌کند و ممکن است روی بعضی دستگاه‌ها متفاوت باشد.</p><div class="actions"><button class="btn primary" id="test">🔊 آزمایش صدا</button><button class="btn secondary" id="stop">قطع صدا</button><button class="btn secondary" id="back">بازگشت</button></div><p class="muted">برای پخش صدا ابتدا باید خودت دکمه را لمس کنی.</p></section>`;document.getElementById("test").onclick=()=>speak("سلام قهرمان! من چی‌چی هستم. آماده‌ای بازی کنیم؟");document.getElementById("stop").onclick=()=>speechSynthesis?.cancel();document.getElementById("back").onclick=home}
+home();updateTop();
+if("serviceWorker"in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body></html>
